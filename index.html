@@ -235,15 +235,34 @@
     Watch this 2-minute overview on what prediabetes means, how blood sugar tests work, and how lifestyle steps can cut your risk by up to 58%.
   </p>
   <div class="overflow-hidden rounded-md border border-dmu-navy/10 bg-black">
-    <video
-      id="awareness-video"
-      class="w-full max-h-[440px] mx-auto"
-      controls
-      playsinline
-      preload="metadata">
-      <source src="prediabetes_animated.mp4" type="video/mp4" />
+        <div class="flex gap-2 p-3 bg-white">
+      <button type="button" id="btn-en" onclick="setVideo('en')" aria-pressed="true"
+        class="dmu-focusable rounded-md border border-dmu-navy px-5 py-2 text-sm font-medium bg-dmu-navy text-white">English</button>
+      <button type="button" id="btn-ar" onclick="setVideo('ar')" aria-pressed="false" lang="ar"
+        class="dmu-focusable rounded-md border border-dmu-navy px-5 py-2 text-sm font-medium bg-white text-dmu-navy">شاهد بالعربية</button>
+    </div>
+
+    <video id="awareness-video" src="prediabetes_animated.mp4"
+      class="w-full max-h-[440px] mx-auto" controls playsinline preload="metadata">
       Your browser does not support the video tag.
     </video>
+
+    <script>
+      function setVideo(lang) {
+        const video = document.getElementById('awareness-video');
+        video.src = lang === 'ar' ? 'prediabetes_arabic.mp4' : 'prediabetes_animated.mp4';
+        video.load();
+        ['en', 'ar'].forEach((code) => {
+          const btn = document.getElementById('btn-' + code);
+          const on = code === lang;
+          btn.setAttribute('aria-pressed', on);
+          btn.classList.toggle('bg-dmu-navy', on);
+          btn.classList.toggle('text-white', on);
+          btn.classList.toggle('bg-white', !on);
+          btn.classList.toggle('text-dmu-navy', !on);
+        });
+      }
+    </script>
   </div>
   <p class="mt-2.5 text-xs text-dmu-ink/50">Educational video for community awareness &bull; Not medical advice</p>
 </div>
